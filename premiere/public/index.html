@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShuffleCut</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <div class="header">
+        <div class="title">ShuffleCut</div>
+        <div class="subtitle">cho Premiere Pro</div>
+        <button id="refresh-button" type="button">Đọc lại</button>
+      </div>
+
+      <div class="row"><div class="row-label">Project</div><div id="project-name" class="row-value">—</div></div>
+      <div class="row"><div class="row-label">Bin nguồn</div><div id="bin-name" class="row-value">—</div></div>
+      <div class="row"><div class="row-label">Sequence đích</div><select id="sequence-select"></select></div>
+      <button id="analyze-button" type="button">Phân tích</button>
+
+      <div class="metrics">
+        <div class="metric"><div id="metric-sources" class="metric-value">0</div><div class="muted">Nguồn</div></div>
+        <div class="metric"><div id="metric-rejected" class="metric-value">0</div><div class="muted">Bị loại</div></div>
+        <div class="metric"><div id="metric-outputs" class="metric-value">0</div><div class="muted">Đầu ra</div></div>
+        <div class="metric"><div id="metric-duration" class="metric-value">0:00</div><div class="muted">Thời lượng</div></div>
+      </div>
+
+      <div class="tabs">
+        <div id="plan-tab" class="tab" tabindex="0">Kế hoạch</div>
+        <div id="warnings-tab" class="tab" tabindex="0">Cảnh báo</div>
+        <div id="pager" class="pager">
+          <button id="previous-button" type="button">‹</button>
+          <div id="page-label" class="muted">1/1</div>
+          <button id="next-button" type="button">›</button>
+        </div>
+      </div>
+
+      <div id="list" class="list">
+        <div id="rows"></div>
+        <div id="message" class="message">
+          <div id="message-title" class="message-title"></div>
+          <div id="message-body"></div>
+        </div>
+      </div>
+
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div id="status" class="status">
+        <div id="status-title"></div>
+        <div id="status-detail"></div>
+      </div>
+      <div class="actions">
+        <button id="secondary-button" type="button">Lưu log…</button>
+        <button id="primary-button" type="button">Ghi vào Sequence</button>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>

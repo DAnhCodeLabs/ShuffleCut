@@ -1,0 +1,96 @@
+/* Same tokens as davinci/src/shufflecut/presentation/theme.py.
+   Premiere UXP has no grid, animation or `hidden` attribute; use flex, margins and .is-hidden only.
+   Nothing scrolls: every block has a fixed height except .list, which shows as many whole rows as fit. */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  color: #ededed;
+  background: #1f1f1f;
+  font-family: "Adobe Clean", "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.header, .row, .metrics, .tabs, .progress, .status, .actions, #analyze-button { flex-shrink: 0; }
+.header { display: flex; align-items: center; height: 28px; margin-bottom: 8px; }
+.title { font-size: 16px; font-weight: 700; line-height: 22px; }
+.subtitle { flex: 1 1 0; min-width: 0; margin: 2px 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subtitle, .muted, .row-label { color: #a6a6a6; font-size: 11px; }
+.row { display: flex; align-items: center; height: 22px; }
+.row-label { flex: 0 0 86px; }
+.row-value { flex: 1 1 0; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+select {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  color: #ededed;
+  background: #383838;
+  border: 1px solid #383838;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+}
+select:disabled { color: #757575; background: #282828; border-color: #282828; }
+button {
+  height: 28px;
+  margin: 0;
+  padding: 0 12px;
+  color: #ededed;
+  background: #383838;
+  border: 1px solid #383838;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+button:hover { background: #444444; border-color: #444444; }
+button.is-primary { color: #ffffff; background: #2478e5; border-color: #2478e5; }
+button.is-primary:hover { background: #3a8af2; border-color: #3a8af2; }
+button:disabled, button.is-primary:disabled { color: #757575; background: #282828; border-color: #282828; }
+#analyze-button { width: 100%; margin-top: 10px; }
+.metrics { display: flex; height: 48px; margin-top: 10px; align-items: center; background: #282828; border-radius: 3px; }
+.metric { flex: 1 1 0; min-width: 0; padding-left: 12px; }
+.metric-value { font-size: 16px; font-weight: 700; line-height: 20px; }
+.tabs { display: flex; align-items: center; height: 26px; margin: 10px 0 6px; }
+.tab { height: 22px; margin-right: 16px; color: #a6a6a6; border-bottom: 2px solid #1f1f1f; font-weight: 700; white-space: nowrap; }
+.tab.is-active { color: #ededed; border-bottom-color: #2478e5; }
+.tab.is-disabled { color: #757575; }
+.pager { display: flex; align-items: center; margin-left: auto; }
+.pager button { width: 26px; height: 22px; padding: 0; }
+#page-label { width: 56px; text-align: center; }
+.list { flex: 1 1 0; min-height: 0; overflow: hidden; background: #282828; border-radius: 3px; }
+.item { display: flex; align-items: center; height: 26px; padding: 0 10px; box-sizing: border-box; border-bottom: 1px solid #3a3a3a; white-space: nowrap; }
+.item-order { flex: 0 0 34px; color: #a6a6a6; font-size: 11px; }
+.item-name { display: flex; flex: 1 1 0; min-width: 0; }
+.item-name-start { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.item-name-end { flex-shrink: 0; }
+.item-kind { flex-shrink: 0; margin-left: 10px; color: #a6a6a6; font-size: 11px; }
+.item-duration { flex: 0 0 50px; text-align: right; }
+.message { padding: 10px 12px; }
+.message-title { margin-bottom: 4px; font-weight: 700; }
+.message.is-error .message-title { color: #ff7b7b; }
+.progress { height: 3px; margin-top: 12px; overflow: hidden; background: #3a3a3a; }
+#progress-bar { width: 0; height: 3px; background: #2478e5; }
+.status { height: 50px; margin-top: 8px; overflow: hidden; }
+#status-title { height: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#status-detail { height: 32px; margin-top: 2px; color: #a6a6a6; font-size: 11px; overflow: hidden; }
+.status-success #status-title { color: #4dbd74; }
+.status-warning #status-title { color: #e9bd5b; }
+.status-error #status-title { color: #ff7b7b; }
+.actions { display: flex; margin-top: 6px; }
+#secondary-button { flex: 1 1 0; min-width: 0; padding: 0; margin-right: 8px; }
+#primary-button { flex: 2 1 0; min-width: 0; padding: 0; }
+.is-hidden { display: none; }

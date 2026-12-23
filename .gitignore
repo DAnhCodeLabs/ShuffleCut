@@ -1,0 +1,18 @@
+# Private runtimes and dependencies: recreate with dev.bat
+/davinci/python/
+/premiere/node/
+/premiere/node_modules/
+
+# Generated output and local data
+/davinci/data/
+/premiere/dist/
+/premiere/release/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# Never commit secrets
+.env
+.env.*
